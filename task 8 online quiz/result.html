@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <div class="result-box">
+
+        <h1>🏆 Quiz Completed</h1>
+
+        <h2 id="studentName"></h2>
+
+        <h3 id="score"></h3>
+
+        <h3 id="percentage"></h3>
+
+        <h3 id="grade"></h3>
+
+        <button onclick="restartQuiz()">
+
+            🔄 Restart Quiz
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const student = localStorage.getItem("studentName") || "Student";
+const score = Number(localStorage.getItem("score")) || 0;
+
+const total = 10;
+const percentage = (score / total) * 100;
+
+let grade = "";
+
+if (percentage >= 90)
+    grade = "A+ ⭐ Excellent";
+else if (percentage >= 80)
+    grade = "A 👍 Very Good";
+else if (percentage >= 70)
+    grade = "B 😊 Good";
+else if (percentage >= 60)
+    grade = "C 🙂 Average";
+else
+    grade = "Fail ❌";
+
+document.getElementById("studentName").innerHTML =
+"Name : " + student;
+
+document.getElementById("score").innerHTML =
+"Score : " + score + " / " + total;
+
+document.getElementById("percentage").innerHTML =
+"Percentage : " + percentage + "%";
+
+document.getElementById("grade").innerHTML =
+"Grade : " + grade;
+
+function restartQuiz(){
+
+    localStorage.removeItem("score");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

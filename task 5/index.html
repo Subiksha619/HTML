@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .radio,
+        .checkbox {
+            width: auto;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit {
+            background: #667eea;
+        }
+
+        .reset {
+            background: #e74c3c;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>STUDENT REGISTRATION FORM</h1>
+
+    <div class="container">
+
+        <!-- IMPORTANT:
+             action="success.html"
+             means the form will open success.html
+        -->
+
+        <form
+            action="success.html"
+            method="GET"
+        >
+
+            <h2>1. Personal Information</h2>
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="fullname"
+                required
+            >
+
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                required
+            >
+
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                required
+            >
+
+
+            <label>Date of Birth</label>
+
+            <input
+                type="date"
+                name="dob"
+                required
+            >
+
+
+            <label>Gender</label>
+
+            <br>
+
+            <input
+                class="radio"
+                type="radio"
+                name="gender"
+                value="Male"
+                required
+            >
+            Male
+
+            <input
+                class="radio"
+                type="radio"
+                name="gender"
+                value="Female"
+            >
+            Female
+
+            <input
+                class="radio"
+                type="radio"
+                name="gender"
+                value="Other"
+            >
+            Other
+
+
+            <label>Address</label>
+
+            <textarea
+                name="address"
+                required
+            ></textarea>
+
+
+            <h2>2. Course Details</h2>
+
+            <label>Course</label>
+
+            <select
+                name="course"
+                required
+            >
+
+                <option value="">
+                    Select Course
+                </option>
+
+                <option>
+                    B.Sc Computer Science
+                </option>
+
+                <option>
+                    BCA
+                </option>
+
+                <option>
+                    B.Com
+                </option>
+
+                <option>
+                    BBA
+                </option>
+
+            </select>
+
+
+            <label>Department</label>
+
+            <select
+                name="department"
+                required
+            >
+
+                <option value="">
+                    Select Department
+                </option>
+
+                <option>
+                    Computer Science
+                </option>
+
+                <option>
+                    Information Technology
+                </option>
+
+                <option>
+                    Artificial Intelligence
+                </option>
+
+                <option>
+                    Cyber Security
+                </option>
+
+                <option>
+                    Data Science
+                </option>
+
+            </select>
+
+
+            <label>Year of Study</label>
+
+            <br>
+
+            <input
+                class="radio"
+                type="radio"
+                name="year"
+                value="I Year"
+                required
+            >
+            I Year
+
+            <input
+                class="radio"
+                type="radio"
+                name="year"
+                value="II Year"
+            >
+            II Year
+
+            <input
+                class="radio"
+                type="radio"
+                name="year"
+                value="III Year"
+            >
+            III Year
+
+
+            <h2>3. Account Information</h2>
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                required
+            >
+
+
+            <label>Confirm Password</label>
+
+            <input
+                type="password"
+                name="confirm_password"
+                required
+            >
+
+
+            <h2>4. Other Details</h2>
+
+            <label>Favorite Programming Language</label>
+
+            <select name="language">
+
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>C++</option>
+
+            </select>
+
+
+            <label>Comments</label>
+
+            <textarea
+                name="comments"
+            ></textarea>
+
+
+            <br>
+
+            <input
+                type="checkbox"
+                class="checkbox"
+                required
+            >
+
+            I agree to the Terms and Conditions.
+
+
+            <br>
+
+
+            <button
+                type="submit"
+                class="submit"
+            >
+                Submit Registration
+            </button>
+
+
+            <button
+                type="reset"
+                class="reset"
+            >
+                Reset Form
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

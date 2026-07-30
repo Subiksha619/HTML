@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <form name="myForm" onsubmit="return validateForm()">
+        <h2>Form Validation</h2>
+
+        <label>Name</label>
+        <input type="text" name="name">
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>Password</label>
+        <input type="password" name="password">
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let name = document.forms["myForm"]["name"].value;
+    let email = document.forms["myForm"]["email"].value;
+    let password = document.forms["myForm"]["password"].value;
+
+    if (name == "") {
+        alert("Please enter your name");
+        return false;
+    }
+
+    if (email == "") {
+        alert("Please enter your email");
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
